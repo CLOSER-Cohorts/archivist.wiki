@@ -154,7 +154,7 @@ After the frontend initialisation is complete, you should have a fully functiona
 #### Step 5 - Generating User Groups, Users and Topics
 The easiest way to populate the data needed to run Archivist's to run the content of a "**seed file**".
 
-The Archivist repository comes with a basic seed file to allow to have your application running in no time. This seed file is located at '_archivist/db/seeds.rb_'.
+The Archivist repository comes with a basic seed file to allow to have your application up and running in no time. This seed file is located at '_archivist/db/seeds.rb_'.
 
 At the terminal, from inside the 'archivist' folder, run the following command to install the seed file content:
 ```
