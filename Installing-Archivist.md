@@ -21,6 +21,7 @@ In order to install and work with Archivist there are a few things you need to h
 * Ruby on Rails
 * PostgreSQL
 * Redis
+* Foreman (a Ruby gem)
 
 **Note:** The installation of the above prerequisites may vary from operating system to operating system. Linux and MacOS are usually easier to have them installed. Installing on Windows environment may be slightly more challenging. Please do not let that put you off.
 
