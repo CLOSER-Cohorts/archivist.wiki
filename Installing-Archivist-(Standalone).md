@@ -11,7 +11,7 @@ The link to the Archivist's Github repository is https://github.com/CLOSER-Cohor
 
 We recommend cloning the **master** branch as that will contain the most up-to-date and current code running on Archivist.
 
-The instructions below are for a MacOS (10.13 High Sierra) environment.
+The instructions below are for a MacOS (10.15 Catalina) environment.
 
 ### Prerequisites
 
@@ -22,7 +22,6 @@ In order to install and work with Archivist there are a few things you need to h
 * PostgreSQL
 * Redis
 * Foreman (a Ruby gem)(do not add this gem to Gemfile)
-* Bower (a package manager)
 
 **Note:** The installation of the above prerequisites may vary from operating system to operating system. Linux and MacOS are usually easier to have them installed. Installing on Windows environment may be slightly more challenging. Please do not let that put you off.
 
@@ -124,32 +123,14 @@ Redis is connected.
 **Note:** Just so as you know, Rails creates a new database by using the '_**rails db:create**_' command. Once the database has been created, you need to synchronise any new additions and/or changes to the database structure. Rails does that by running the '_**rails db:migrate**_' command. You may have noticed that we can run both tasks at the same time by chaining those two commands as '_**rails db:create db:migrate**_'.
 
 #### Step 4 - Generating the Frontend
-Once there is a database set up for Archivist, you will need to initialise the frontend files. Archivist's frontend was build using AngularJS (version 1.5), a Javascript framework.
+Once there is a database set up for Archivist, you will need to initialise the frontend files. Archivist's frontend was build using ReactJS (version 16), a Javascript framework.
 
 To generate the frontend files, in the terminal, run the following command:
 ```
-$ rails bower:install
-```
-**Note:** There might be the possibility that you may not have AngularJS already installed in your computer (or Rails might not be able to find it). When that happens, during the frontend installation, you will have to pick an AngularJS version. Most options will resolve to the 1.5 version. In the example below, option number 2 was select. To make your choice, type the number you want preceded by an '!'. See below:
+$ bundle exec rake start
 ```
 
-Unable to find a suitable version for angular, please choose one by typing one of the numbers below:
-    1) angular#~1.4.4 which resolved to 1.4.14 and is required by angular-tree-control#0.2.28
-    2) angular#1.5.11 which resolved to 1.5.11 and is required by angular-animate#1.5.11, angular-messages#1.5.11, angular-resource#1.5.11, angular-route#1.5.11, dsl-generated-dependencies
-    3) angular#>1.2.8 which resolved to 1.5.11 and is required by angular-google-chart#0.1.0
-    4) angular#>=1.4.0 which resolved to 1.5.11 and is required by angular-bootstrap#2.5.0
-    5) angular#1.2.x || 1.3.x || 1.4.x || 1.5.x which resolved to 1.5.11 and is required by angular-ui-tree#2.22.6
-    6) angular#>=1.2.x which resolved to 1.5.11 and is required by angular-ui-sortable#0.19.0
-    7) angular#~1.5.0 which resolved to 1.5.11 and is required by angular-visjs#4.16.0
-
-Prefix the choice with ! to persist it to bower.json
-
-? Answer !2
-bower angular                               resolution Saved angular#1.5.11 as resolution
-bower angular-base64-upload#*                  install angular-base64-upload#0.1.23
-bower angular-resource#1.5.11                  install angular-resource#1.5.11
-...****
-```
+This will now start the React frontend server and the Rails API server, you can access it on http://localhost:3000
 
 After the frontend initialisation is complete, you should have a fully functional version of Archivist. Having said that, you will need to do a little bit of extra work in the backend to be able to login into it as there are no Users, User Groups, or Topics created anywhere in the database.
 
